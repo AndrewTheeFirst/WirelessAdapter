@@ -1,0 +1,35 @@
+{
+    "name": "Zephyr",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "args": {
+            "UID": "1000",
+            "GID": "1000"
+        }
+    },
+    "workspaceFolder": "/workspace/",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/,type=bind,consistency=cached",
+    "runArgs": [
+        "--privileged",
+        "--net=host",
+        "-v", "/dev/bus/usb:/dev/bus/usb"
+    ],
+    "remoteUser": "dev",
+    "postCreateCommand": "test -f .venv/.zc-bootstrap-done || bash run/get_sdk.sh minimal",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "nordic-semiconductor.nrf-connect-extension-pack",
+                "ms-vscode.cpptools-extension-pack",
+                "ms-vscode.vscode-serial-monitor",
+                "twxs.cmake"
+            ],
+            "settings": {
+                "terminal.integrated.cwd": "/workspace/",
+                "nrf-connect.topdir": "/workspace/",
+                "nrf-connect.toolchain.path": "/opt/zephyr-sdk-0.17.4",
+                "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json"
+            }
+        }
+    }
+}

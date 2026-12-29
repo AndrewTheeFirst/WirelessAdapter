@@ -1,0 +1,6 @@
+extern/
+.west/
+.venv/
+build/
+applications/*
+!applications/WirelessAdapter

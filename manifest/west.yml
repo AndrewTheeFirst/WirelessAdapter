@@ -1,0 +1,22 @@
+manifest:
+  version: "1.0"
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.0
+      path: zephyr
+      import:
+        path-prefix: extern
+        name-allowlist:
+          - hal_espressif
+          - mbedtls
+          - picolibc
+          - zcbor
+          - tinycrypt
+          - mcuboot
+          - tf-psa-crypto
